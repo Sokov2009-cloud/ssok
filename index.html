@@ -10,9 +10,9 @@
       --bg-card-top: #151e17;
       --bg-card-bot: #0c110e;
       --bg-lesson: rgba(255, 255, 255, 0.045);
-      --bg-lesson-active: rgba(132, 204, 22, 0.13);
-      --border-card: rgba(163, 230, 53, 0.16);
-      --border-lesson: rgba(255, 255, 255, 0.06);
+      --bg-lesson-active: rgba(132, 204, 22, 0.14);
+      --border-card: rgba(163, 230, 53, 0.18);
+      --border-lesson: rgba(255, 255, 255, 0.055);
       --accent: #9be564;
       --accent-soft: rgba(155, 229, 100, 0.16);
       --text-main: #f3f6f4;
@@ -29,102 +29,77 @@
 
     html, body {
       width: 100%;
-      min-height: 100%;
       background: var(--bg-page);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 6px;
+      padding: 3px;
     }
 
     .widget {
       width: 100%;
-      max-width: 420px;
+      max-width: 400px;
       background: linear-gradient(165deg, var(--bg-card-top) 0%, var(--bg-card-bot) 100%);
       border: 1px solid var(--border-card);
-      border-radius: 22px;
-      padding: 15px 14px 13px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      border-radius: 18px;
+      padding: 10px 10px 9px;
     }
 
     .header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
     }
 
-    .brand {
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 2px;
+    .title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      min-width: 0;
     }
 
     .title {
-      font-size: 20px;
+      font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.02em;
-      line-height: 1.1;
+      letter-spacing: 0.03em;
       color: #ffffff;
+    }
+
+    .section-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
     }
 
     .class-badge {
       background: var(--accent-soft);
       border: 1px solid rgba(155, 229, 100, 0.32);
       color: var(--accent);
-      font-size: 12px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 2px 8px;
       border-radius: 999px;
       white-space: nowrap;
-      margin-top: 2px;
     }
 
     .meta-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 8px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .updated {
+      margin: 4px 0 7px;
       font-size: 11px;
-      color: var(--text-dim);
+      color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
 
-    .divider {
-      height: 1px;
-      background: rgba(255, 255, 255, 0.07);
-      margin: 9px 0 8px;
-    }
-
-    .section-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 10.5px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .status-pill {
+    .status-accent {
       color: var(--accent);
-      text-transform: none;
-      letter-spacing: 0;
-      font-size: 11px;
       font-weight: 600;
-      font-variant-numeric: tabular-nums;
     }
 
     .lessons-list {
@@ -136,58 +111,52 @@
     .lesson-card {
       background: var(--bg-lesson);
       border: 1px solid var(--border-lesson);
-      border-radius: 12px;
-      padding: 7px 11px;
-      transition: opacity 0.2s ease;
+      border-radius: 9px;
+      padding: 5px 8px;
     }
 
     .lesson-card.past {
-      opacity: 0.42;
+      opacity: 0.38;
     }
 
     .lesson-card.active {
       background: var(--bg-lesson-active);
-      border-color: rgba(155, 229, 100, 0.48);
-      box-shadow: 0 0 18px rgba(155, 229, 100, 0.12);
-      padding: 8px 11px;
+      border-color: rgba(155, 229, 100, 0.5);
+      padding: 6px 9px;
     }
 
-    .lesson-top {
+    .lesson-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      line-height: 1.2;
+    }
+
+    .num {
+      width: 13px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .lesson-card.active .num {
+      color: var(--accent);
+    }
+
+    .time {
       font-size: 10.5px;
       color: var(--text-muted);
-      margin-bottom: 2px;
       font-variant-numeric: tabular-nums;
-    }
-
-    .lesson-card.active .lesson-top {
-      color: #c5e3b0;
-    }
-
-    .lesson-num {
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
-    .timer {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 11.5px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .lesson-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .subject {
-      font-size: 14px;
+      flex: 1;
+      min-width: 0;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text-main);
       white-space: nowrap;
@@ -201,17 +170,37 @@
     }
 
     .room {
-      font-size: 11.5px;
-      color: var(--text-muted);
+      font-size: 10.5px;
+      color: var(--text-dim);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
+    .timer {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .active-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 3px;
+      padding-left: 20px;
+      font-size: 10px;
+      color: #b7d4a5;
+      font-variant-numeric: tabular-nums;
+    }
+
     .progress-track {
-      height: 3px;
-      background: rgba(255, 255, 255, 0.1);
+      height: 2.5px;
+      background: rgba(255, 255, 255, 0.12);
       border-radius: 999px;
-      margin-top: 6px;
+      margin-top: 4px;
       overflow: hidden;
     }
 
@@ -221,59 +210,40 @@
       border-radius: 999px;
     }
 
-    .break-row {
+    .break-active {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1px 10px;
-      font-size: 10px;
-      color: var(--text-dim);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .break-row.big {
-      color: #7d8f82;
-    }
-
-    .break-row.active {
-      background: rgba(155, 229, 100, 0.12);
-      border: 1px solid rgba(155, 229, 100, 0.35);
-      border-radius: 9px;
-      padding: 5px 10px;
-      margin: 2px 0;
-      color: var(--accent);
-      font-size: 11px;
+      background: rgba(155, 229, 100, 0.13);
+      border: 1px solid rgba(155, 229, 100, 0.38);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 10.5px;
       font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
     }
   </style>
 </head>
 <body>
   <div class="widget">
     <div class="header">
-      <div>
-        <div class="brand">Моя школа</div>
+      <div class="title-group">
         <div class="title">РАСПИСАНИЕ</div>
+        <div class="section-tag" id="sectionTag"></div>
       </div>
       <div class="class-badge">11 «В»</div>
     </div>
 
     <div class="meta-row">
       <div id="dateText">—</div>
-      <div class="updated" id="updatedText">обн. --:--</div>
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="section-row">
-      <div id="sectionTitle">РАСПИСАНИЕ ДНЯ</div>
-      <div id="countOrStatus"></div>
+      <div id="rightMeta">обн. --:--</div>
     </div>
 
     <div class="lessons-list" id="lessonsList"></div>
   </div>
 
   <script>
-    // Расписание звонков (номер урока: [начало, конец])
     const BELLS = {
       1: ["08:30", "09:10"],
       2: ["09:20", "10:00"],
@@ -285,96 +255,85 @@
       8: ["14:50", "15:30"]
     };
 
-    // Расписание по дням недели (1 = Пн, 2 = Вт, 3 = Ср, 4 = Чт, 5 = Пт)
-    // Чтобы изменить предмет или кабинет, просто поправь текст в кавычках
     const SCHEDULE = {
       1: [
-        { num: 1, subject: "Разг. о важн.", room: "каб. 306" },
-        { num: 2, subject: "Литература", room: "каб. 306" },
-        { num: 3, subject: "Физика", room: "каб. 306" },
-        { num: 4, subject: "Физика", room: "каб. 306" },
-        { num: 5, subject: "Литература", room: "каб. 306" },
-        { num: 6, subject: "Алгебра", room: "каб. 306" },
-        { num: 7, subject: "Алгебра", room: "каб. 306" }
+        { num: 1, subject: "Разг. о важн.", room: "306" },
+        { num: 2, subject: "Литература", room: "306" },
+        { num: 3, subject: "Физика", room: "306" },
+        { num: 4, subject: "Физика", room: "306" },
+        { num: 5, subject: "Литература", room: "306" },
+        { num: 6, subject: "Алгебра", room: "306" },
+        { num: 7, subject: "Алгебра", room: "306" }
       ],
       2: [
-        { num: 1, subject: "ФЗК", room: "каб. 306" },
-        { num: 2, subject: "ФЗК", room: "каб. 306" },
-        { num: 3, subject: "Английский", room: "каб. 306" },
-        { num: 4, subject: "ОБЗР", room: "каб. 306" },
-        { num: 5, subject: "История", room: "каб. 306" },
-        { num: 6, subject: "Геометрия", room: "каб. 306" },
-        { num: 7, subject: "Культура речи", room: "каб. 306" }
+        { num: 1, subject: "ФЗК", room: "306" },
+        { num: 2, subject: "ФЗК", room: "306" },
+        { num: 3, subject: "Английский", room: "306" },
+        { num: 4, subject: "ОБЗР", room: "306" },
+        { num: 5, subject: "История", room: "306" },
+        { num: 6, subject: "Геометрия", room: "306" },
+        { num: 7, subject: "Культура речи", room: "306" }
       ],
       3: [
-        { num: 1, subject: "Алгебра", room: "каб. 306" },
-        { num: 2, subject: "Алгебра", room: "каб. 306" },
-        { num: 3, subject: "Физика", room: "каб. 306" },
-        { num: 4, subject: "Английский", room: "каб. 306" },
-        { num: 5, subject: "Информатика", room: "каб. 306" },
-        { num: 6, subject: "История", room: "каб. 306" },
-        { num: 7, subject: "География", room: "каб. 306" }
+        { num: 1, subject: "Алгебра", room: "306" },
+        { num: 2, subject: "Алгебра", room: "306" },
+        { num: 3, subject: "Физика", room: "306" },
+        { num: 4, subject: "Английский", room: "306" },
+        { num: 5, subject: "Информатика", room: "306" },
+        { num: 6, subject: "История", room: "306" },
+        { num: 7, subject: "География", room: "306" }
       ],
       4: [
-        { num: 1, subject: "Физика", room: "каб. 306" },
-        { num: 2, subject: "Физика", room: "каб. 306" },
-        { num: 3, subject: "Геометрия", room: "каб. 306" },
-        { num: 4, subject: "Химия", room: "каб. 306" },
-        { num: 5, subject: "Геометрия", room: "каб. 306" },
-        { num: 6, subject: "Русский", room: "каб. 306" },
-        { num: 7, subject: "Русский", room: "каб. 306" },
-        { num: 8, subject: "Мои горизонты", room: "каб. 306" }
+        { num: 1, subject: "Физика", room: "306" },
+        { num: 2, subject: "Физика", room: "306" },
+        { num: 3, subject: "Геометрия", room: "306" },
+        { num: 4, subject: "Химия", room: "306" },
+        { num: 5, subject: "Геометрия", room: "306" },
+        { num: 6, subject: "Русский", room: "306" },
+        { num: 7, subject: "Русский", room: "306" },
+        { num: 8, subject: "Мои горизонты", room: "306" }
       ],
       5: [
-        { num: 1, subject: "Биология", room: "каб. 306" },
-        { num: 2, subject: "Английский", room: "каб. 306" },
-        { num: 3, subject: "ИТ", room: "каб. 306" },
-        { num: 4, subject: "Общество", room: "каб. 306" },
-        { num: 5, subject: "Общество", room: "каб. 306" },
-        { num: 6, subject: "Литература", room: "каб. 306" },
-        { num: 7, subject: "Вероятность", room: "каб. 306" }
+        { num: 1, subject: "Биология", room: "306" },
+        { num: 2, subject: "Английский", room: "306" },
+        { num: 3, subject: "ИТ", room: "306" },
+        { num: 4, subject: "Общество", room: "306" },
+        { num: 5, subject: "Общество", room: "306" },
+        { num: 6, subject: "Литература", room: "306" },
+        { num: 7, subject: "Вероятность", room: "306" }
       ]
     };
 
-    const WEEKDAYS = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
-    const MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
-
+    const WEEKDAYS = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"];
+    const MONTHS = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
     const pad = (n) => String(n).padStart(2, "0");
 
-    function toSeconds(hhmm) {
+    function toSec(hhmm) {
       const [h, m] = hhmm.split(":").map(Number);
       return h * 3600 + m * 60;
     }
 
-    function formatCountdown(sec) {
+    function fmtCountdown(sec) {
       sec = Math.max(0, Math.floor(sec));
       const h = Math.floor(sec / 3600);
       const m = Math.floor((sec % 3600) / 60);
       const s = sec % 60;
-      if (h > 0) return `${h}:${pad(m)}:${pad(s)}`;
-      return `${pad(m)}:${pad(s)}`;
-    }
-
-    function pluralLessons(n) {
-      if (n % 10 === 1 && n % 100 !== 11) return `${n} урок`;
-      if ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100)) return `${n} урока`;
-      return `${n} уроков`;
+      return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
     }
 
     function render() {
       const now = new Date();
       const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-      document.getElementById("updatedText").textContent = `обн. ${pad(now.getHours())}:${pad(now.getMinutes())}`;
 
       let targetDate = new Date(now);
       let dayNum = targetDate.getDay();
       let isToday = true;
-      let sectionLabel = "РАСПИСАНИЕ ДНЯ";
+      let tag = "";
 
       const todayLessons = SCHEDULE[dayNum];
-      const todayFinished = !todayLessons || nowSec >= toSeconds(BELLS[todayLessons[todayLessons.length - 1].num][1]);
+      const finished = !todayLessons || nowSec >= toSec(BELLS[todayLessons[todayLessons.length - 1].num][1]);
 
-      if (todayFinished) {
+      if (finished) {
         isToday = false;
         let offset = 0;
         do {
@@ -382,28 +341,24 @@
           targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
           dayNum = targetDate.getDay();
         } while (!SCHEDULE[dayNum]);
-
-        sectionLabel = offset === 1 ? "НА ЗАВТРА" : "НА ПОНЕДЕЛЬНИК";
+        tag = offset === 1 ? "• ЗАВТРА" : "• НА ПН";
       }
 
       const lessons = SCHEDULE[dayNum];
+      document.getElementById("sectionTag").textContent = tag;
       document.getElementById("dateText").textContent =
-        `${WEEKDAYS[dayNum]} • ${targetDate.getDate()} ${MONTHS[targetDate.getMonth()]}`;
-      document.getElementById("sectionTitle").textContent = sectionLabel;
+        `${WEEKDAYS[dayNum]}, ${targetDate.getDate()} ${MONTHS[targetDate.getMonth()]} • ${lessons.length} ур.`;
 
-      const countEl = document.getElementById("countOrStatus");
-      const firstStartSec = toSeconds(BELLS[lessons[0].num][0]);
+      const rightMeta = document.getElementById("rightMeta");
+      const firstStart = toSec(BELLS[lessons[0].num][0]);
 
-      if (isToday && nowSec < firstStartSec) {
-        const diffMin = Math.ceil((firstStartSec - nowSec) / 60);
+      if (isToday && nowSec < firstStart) {
+        const diffMin = Math.ceil((firstStart - nowSec) / 60);
         const h = Math.floor(diffMin / 60);
         const m = diffMin % 60;
-        const leftText = h > 0 ? `${h} ч ${m} мин` : `${m} мин`;
-        countEl.className = "status-pill";
-        countEl.textContent = `до 1 урока: ${leftText}`;
+        rightMeta.innerHTML = `<span class="status-accent">до 1 ур: ${h > 0 ? `${h}ч ${m}м` : `${m}м`}</span>`;
       } else {
-        countEl.className = "";
-        countEl.textContent = pluralLessons(lessons.length);
+        rightMeta.textContent = `обн. ${pad(now.getHours())}:${pad(now.getMinutes())}`;
       }
 
       const listEl = document.getElementById("lessonsList");
@@ -411,8 +366,8 @@
 
       lessons.forEach((item, idx) => {
         const [startStr, endStr] = BELLS[item.num];
-        const startSec = toSeconds(startStr);
-        const endSec = toSeconds(endStr);
+        const startSec = toSec(startStr);
+        const endSec = toSec(endStr);
 
         let state = "upcoming";
         if (isToday) {
@@ -423,52 +378,46 @@
         const card = document.createElement("div");
         card.className = `lesson-card ${state}`;
 
-        let rightTopHtml = `<span>${startStr}–${endStr}</span>`;
-        let progressHtml = "";
-
         if (state === "active") {
           const pct = Math.min(100, Math.max(0, ((nowSec - startSec) / (endSec - startSec)) * 100));
-          rightTopHtml = `<span class="timer">до конца ${formatCountdown(endSec - nowSec)}</span>`;
-          progressHtml = `<div class="progress-track"><div class="progress-fill" style="width:${pct.toFixed(1)}%"></div></div>`;
+          card.innerHTML = `
+            <div class="lesson-row">
+              <span class="num">${item.num}</span>
+              <span class="subject">${item.subject}</span>
+              <span class="timer">-${fmtCountdown(endSec - nowSec)}</span>
+            </div>
+            <div class="active-sub">
+              <span>${startStr}–${endStr}</span>
+              <span>каб. ${item.room}</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct.toFixed(1)}%"></div></div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="lesson-row">
+              <span class="num">${item.num}</span>
+              <span class="time">${startStr}–${endStr}</span>
+              <span class="subject">${item.subject}</span>
+              <span class="room">к.${item.room}</span>
+            </div>
+          `;
         }
-
-        card.innerHTML = `
-          <div class="lesson-top">
-            <span class="lesson-num">${item.num} УРОК${state === "active" ? ` • ${startStr}–${endStr}` : ""}</span>
-            ${rightTopHtml}
-          </div>
-          <div class="lesson-bottom">
-            <span class="subject">${item.subject}</span>
-            <span class="room">${item.room}</span>
-          </div>
-          ${progressHtml}
-        `;
         listEl.appendChild(card);
 
-        // Перемена между текущим и следующим уроком
-        if (idx < lessons.length - 1) {
+        // Перемена отображается только пока она реально идёт
+        if (isToday && idx < lessons.length - 1) {
           const nextStartStr = BELLS[lessons[idx + 1].num][0];
-          const nextStartSec = toSeconds(nextStartStr);
-          const breakMin = Math.round((nextStartSec - endSec) / 60);
-
-          const isBreakActive = isToday && nowSec >= endSec && nowSec < nextStartSec;
-          const isBig = breakMin >= 15;
-
-          const brk = document.createElement("div");
-          brk.className = `break-row${isBig ? " big" : ""}${isBreakActive ? " active" : ""}`;
-
-          if (isBreakActive) {
+          const nextStartSec = toSec(nextStartStr);
+          if (nowSec >= endSec && nowSec < nextStartSec) {
+            const brkMin = Math.round((nextStartSec - endSec) / 60);
+            const brk = document.createElement("div");
+            brk.className = "break-active";
             brk.innerHTML = `
-              <span>☕ Перемена • ${endStr}–${nextStartStr}</span>
-              <span>до урока ${formatCountdown(nextStartSec - nowSec)}</span>
+              <span>☕ Перемена (${brkMin} мин)</span>
+              <span>до урока ${fmtCountdown(nextStartSec - nowSec)}</span>
             `;
-          } else {
-            brk.innerHTML = `
-              <span>☕ ${isBig ? "Большая перемена" : "Перемена"} • ${endStr}–${nextStartStr}</span>
-              <span>${breakMin} мин</span>
-            `;
+            listEl.appendChild(brk);
           }
-          listEl.appendChild(brk);
         }
       });
     }
